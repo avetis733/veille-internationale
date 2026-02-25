@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Accord de paix Arménie–Azerbaïdjan — Veille Internationale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Crimson+Pro:wght@300;400;600&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0d1b3e;
+      --navy-mid: #162447;
+      --navy-light: #1e3264;
+      --gold: #c9a84c;
+      --gold-light: #e2c06a;
+      --gold-pale: #f5e9c8;
+      --cream: #f9f6ef;
+      --white: #ffffff;
+      --text-dark: #0d1b3e;
+      --text-body: #2a2a2a;
+      --text-muted: #5a6a8a;
+      --border: rgba(201,168,76,0.25);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Crimson Pro', Georgia, serif;
+      background: var(--cream);
+      color: var(--text-body);
+      overflow-x: hidden;
+    }
+
+    /* TICKER */
+    .ticker-bar {
+      background: var(--navy);
+      color: var(--gold-light);
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 7px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-track { display: inline-block; animation: ticker 30s linear infinite; }
+    .ticker-track span { margin: 0 3rem; }
+    .ticker-track .sep { color: var(--gold); opacity: 0.5; }
+    @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* HEADER */
+    header {
+      background: var(--navy);
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+    .logo { display: flex; flex-direction: column; gap: 2px; text-decoration: none; }
+    .logo-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+    .logo-subtitle {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    nav { display: flex; }
+    nav a {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      padding: 0 1.2rem;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -3px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    nav a:hover { color: var(--gold-light); border-bottom-color: var(--gold); }
+
+    /* ARTICLE HERO */
+    .article-hero {
+      background: var(--navy);
+      padding: 3.5rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .article-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(201,168,76,0.07) 0%, transparent 65%);
+    }
+    .article-hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .breadcrumb {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .breadcrumb a { color: var(--gold); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--gold-light); }
+    .article-category {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .article-category::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+    .article-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.18;
+      margin-bottom: 1.2rem;
+    }
+    .article-hero h1 em { color: var(--gold-light); font-style: italic; }
+    .article-intro {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+      font-weight: 300;
+      max-width: 700px;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .meta-item {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+    }
+    .meta-item strong { color: rgba(255,255,255,0.7); }
+    .meta-sep { color: rgba(255,255,255,0.15); }
+
+    /* READING PROGRESS */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--gold);
+      width: 0%;
+      z-index: 200;
+      transition: width 0.1s;
+    }
+
+    /* ARTICLE BODY */
+    .article-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.5rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 4rem;
+      align-items: start;
+    }
+    .article-body { max-width: 720px; }
+
+    .article-body p {
+      font-size: 1.15rem;
+      line-height: 1.85;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+    .article-body h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 2.8rem 0 1rem;
+      padding-top: 2rem;
+      border-top: 2px solid var(--gold-pale);
+      line-height: 1.25;
+    }
+    .article-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 2rem 0 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .article-body h3::before {
+      content: '';
+      width: 18px; height: 2px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .pullquote {
+      border-left: 4px solid var(--gold);
+      margin: 2.5rem 0;
+      padding: 1.2rem 1.8rem;
+      background: rgba(201,168,76,0.06);
+    }
+    .pullquote p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem !important;
+      font-style: italic;
+      color: var(--navy) !important;
+      line-height: 1.6 !important;
+      margin-bottom: 0 !important;
+    }
+
+    .highlight-box {
+      background: var(--navy);
+      color: white;
+      padding: 1.5rem 2rem;
+      margin: 2rem 0;
+    }
+    .highlight-box-label {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+    .highlight-box p {
+      font-size: 1rem !important;
+      color: rgba(255,255,255,0.75) !important;
+      line-height: 1.65 !important;
+      margin-bottom: 0 !important;
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 1px;
+      background: var(--border);
+      margin: 2rem 0;
+      border: 1px solid var(--border);
+    }
+    .stat-item {
+      background: white;
+      padding: 1.2rem 1rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .stat-label {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .conclusion-block {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      color: white;
+      padding: 2.5rem;
+      margin-top: 3rem;
+      border-top: 3px solid var(--gold);
+    }
+    .conclusion-block h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+      border: none;
+      padding: 0;
+    }
+    .conclusion-block p {
+      font-size: 1.05rem !important;
+      color: rgba(255,255,255,0.75) !important;
+      line-height: 1.75 !important;
+    }
+
+    /* SIDEBAR */
+    .article-sidebar { position: sticky; top: 100px; display: flex; flex-direction: column; gap: 2rem; }
+
+    .toc-block {
+      background: white;
+      border-top: 3px solid var(--navy);
+      padding: 1.5rem;
+      box-shadow: 0 2px 12px rgba(13,27,62,0.06);
+    }
+    .toc-block h4 {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(13,27,62,0.08);
+    }
+    .toc-block ol { list-style: none; counter-reset: toc; }
+    .toc-block li { counter-increment: toc; margin-bottom: 0.6rem; }
+    .toc-block li a {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      line-height: 1.4;
+      transition: color 0.2s;
+    }
+    .toc-block li a::before {
+      content: counter(toc, upper-roman);
+      font-size: 0.6rem;
+      color: var(--gold);
+      font-weight: 700;
+      min-width: 20px;
+      margin-top: 2px;
+    }
+    .toc-block li a:hover { color: var(--navy); }
+
+    .share-block {
+      background: white;
+      border-top: 3px solid var(--gold);
+      padding: 1.5rem;
+      box-shadow: 0 2px 12px rgba(13,27,62,0.06);
+    }
+    .share-block h4 {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+    .share-btn {
+      display: block;
+      width: 100%;
+      padding: 0.6rem 1rem;
+      margin-bottom: 0.5rem;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid rgba(13,27,62,0.15);
+      background: white;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .share-btn:hover { background: var(--navy); color: var(--gold-light); border-color: var(--navy); }
+
+    .related-block {
+      background: white;
+      border-top: 3px solid var(--navy);
+      padding: 1.5rem;
+      box-shadow: 0 2px 12px rgba(13,27,62,0.06);
+    }
+    .related-block h4 {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(13,27,62,0.08);
+    }
+    .related-item {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(13,27,62,0.06);
+      text-decoration: none;
+      display: block;
+    }
+    .related-item:last-child { border-bottom: none; }
+    .related-cat {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    .related-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.88rem;
+      color: var(--navy);
+      line-height: 1.35;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .related-item:hover .related-title { color: var(--gold); }
+
+    /* FOOTER */
+    footer {
+      background: #080f1f;
+      border-top: 1px solid rgba(201,168,76,0.15);
+      padding: 2.5rem 2rem 1.5rem;
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-bottom p {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.2);
+    }
+
+    @media (max-width: 900px) {
+      .article-wrapper { grid-template-columns: 1fr; }
+      .article-sidebar { position: static; }
+      .article-hero h1 { font-size: 1.8rem; }
+      .stat-row { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- TICKER -->
+  <div class="ticker-bar">
+    <div class="ticker-track">
+      <span>🌍 Veille Internationale</span>
+      <span class="sep">|</span>
+      <span>Arménie – Azerbaïdjan : accord de paix en suspens</span>
+      <span class="sep">|</span>
+      <span>Marchés asiatiques : le Nikkei rebondit de 1,2%</span>
+      <span class="sep">|</span>
+      <span>G7 : réunion d'urgence sur les sanctions commerciales</span>
+      <span class="sep">|</span>
+      <span>BCE : taux directeurs maintenus à 2,5%</span>
+      <span class="sep">|</span>
+      <span>🌍 Veille Internationale</span>
+      <span class="sep">|</span>
+      <span>Arménie – Azerbaïdjan : accord de paix en suspens</span>
+      <span class="sep">|</span>
+      <span>Marchés asiatiques : le Nikkei rebondit de 1,2%</span>
+      <span class="sep">|</span>
+      <span>G7 : réunion d'urgence sur les sanctions commerciales</span>
+      <span class="sep">|</span>
+      <span>BCE : taux directeurs maintenus à 2,5%</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-title">Veille Internationale</span>
+        <span class="logo-subtitle">Analyses géopolitiques · Économie · Diplomatie</span>
+      </a>
+      <nav>
+        <a href="index.html">Accueil</a>
+        <a href="#">Géopolitique</a>
+        <a href="#">Économie</a>
+        <a href="#">Politique</a>
+        <a href="#">À propos</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ARTICLE HERO -->
+  <section class="article-hero">
+    <div class="article-hero-inner">
+      <div class="breadcrumb">
+        <a href="index.html">Accueil</a>
+        <span>›</span>
+        <a href="#">Diplomatie & Géopolitique</a>
+        <span>›</span>
+        <span>Arménie – Azerbaïdjan</span>
+      </div>
+      <div class="article-category">Diplomatie & Géopolitique · Analyse</div>
+      <h1>Accord de paix entre l'Arménie et l'Azerbaïdjan — ou comment le commerce <em>éclipse la dignité humaine</em></h1>
+      <p class="article-intro">Entre tournant diplomatique et compromis moral douteux, une paix façonnée par les corridors de transit, les ambitions géopolitiques et les intérêts des grandes puissances — au détriment des populations qui ont le plus souffert.</p>
+      <div class="article-meta">
+        <span class="meta-item">Publié le <strong>25 Octobre 2025</strong></span>
+        <span class="meta-sep">·</span>
+        <span class="meta-item">Lecture <strong>~15 min</strong></span>
+        <span class="meta-sep">·</span>
+        <span class="meta-item">Catégorie <strong>Géopolitique</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTICLE WRAPPER -->
+  <div class="article-wrapper">
+    <article class="article-body">
+
+      <p>Nous sommes à la fin de 1991. Le bloc soviétique n'est plus, un sentiment de paix renaît — et pourtant, un petit zoom sur la région du Caucase et du Haut-Karabagh met en avant un conflit qui dure déjà depuis très longtemps. Depuis des décennies, l'Arménie et l'Azerbaïdjan se regardent en chiens de faïence autour du Haut-Karabagh : les guerres (1988–1994, 2016, 2020), les cessez-le-feu fragiles, les morts et les exodes ont laissé des cicatrices profondes.</p>
+
+      <p>Voilà pourtant qu'un possible accord de paix pointe à l'horizon. Sur le papier, il s'agira d'un moment historique : l'Azerbaïdjan est secondé par la Turquie — responsable du Génocide Arménien de 1916 — et l'accord inclurait par extension Ankara, qui cherche à s'imposer dans la région face à l'Iran, la Russie et les influences européennes.</p>
+
+      <div class="pullquote">
+        <p>Quelle place reste-t-il pour la dignité humaine quand l'argent et le commerce dictent les termes de la réconciliation ?</p>
+      </div>
+
+      <p>Les routes stratégiques, les corridors de transport, les investissements étrangers et la croissance économique régionale semblent dicter le tempo d'un accord qui récompense un pragmatisme économique plutôt qu'une justice historique. Analysons alors les véritables moteurs de cette paix, à la croisée des intérêts économiques, des pressions diplomatiques et des ambitions géopolitiques.</p>
+
+      <h2 id="histoire">I. Comprendre le chaos : un siècle de tensions né dans les marges de l'URSS</h2>
+
+      <p>Parler de ces territoires revient à remonter très loin dans l'histoire. Selon les historiens, l'Artsakh (nom arménien du Haut-Karabagh) faisait déjà partie de l'Arménie arsacide — aucune présence turque ou azérie n'étant attestée vers l'an 150.</p>
+
+      <p>Il faut ensuite attendre la période soviétique. Le 5 juillet 1921, après des débats au sein du Caucasus Bureau du Parti Bolchévique, Staline — alors Commissaire aux nationalités — fait adopter la décision de placer le Haut-Karabagh à l'intérieur de la RSS d'Azerbaïdjan, tout en lui accordant un statut d'autonomie. C'est là que naît l'ambiguïté administrative qui mènera aux conflits modernes. Tout au long de l'histoire, la population arménienne a largement été majoritaire sur ce territoire : la décision de Staline relevait d'une logique de « diviser pour mieux régner ».</p>
+
+      <div class="highlight-box">
+        <div class="highlight-box-label">Chronologie du conflit</div>
+        <p>1988–1994 : Première guerre du Haut-Karabagh, victoire arménienne. · 1991 : Déclaration d'indépendance de la République d'Artsakh, non reconnue internationalement. · 2016 : Guerre des Quatre Jours, offensive azerbaïdjanaise. · 2020 : Seconde guerre, victoire décisive de l'Azerbaïdjan avec soutien turc et pakistanais. · 2022–2023 : Blocus total de l'Artsakh (12 déc. 2022 – 30 sept. 2023), exode de 100 000 Artsakhciotes.</p>
+      </div>
+
+      <p>L'Azerbaïdjan a profité de ses revenus pétroliers pour s'armer massivement sous la tutelle de la Turquie et du Pakistan. Après la guerre de 2020, il récupère une partie des territoires d'Artsakh, puis en 2023, l'intégralité de la République — notamment grâce à un blocus atroce contre la population civile. Aujourd'hui, la République d'Artsakh n'existe plus territorialement, et les pressions contre l'Arménie continuent, même si les deux pays semblent se rapprocher, comme en témoigne la visite historique du Premier ministre Pashinyan en Turquie le 20 juin 2025.</p>
+
+      <h2 id="economie">II. Les enjeux et motivations économiques, diplomatiques et géopolitiques</h2>
+
+      <h3>A) L'économie comme moteur silencieux du processus de paix</h3>
+
+      <p>L'Arménie se retrouve dans une situation de dépendance économique critique, avec l'Iran et la Russie comme principaux partenaires. Après la guerre de 2020, Erevan a proposé la <em>« Crossroads of Peace »</em> : transformer l'Arménie d'un pays enclavé en un nœud de transit régional reliant tous les pays de la zone, dans le respect de sa souveraineté.</p>
+
+      <p>En devenant un point de passage incontournable entre l'Asie et l'Europe, l'Arménie espère attirer les investissements étrangers, moderniser ses infrastructures et diversifier son économie. Une route reliant l'Inde à l'Europe via l'Iran est déjà en cours de développement à la frontière irano-arménienne.</p>
+
+      <p>L'Azerbaïdjan, de son côté, propose le <em>corridor de Zangezur</em> : relier directement sa partie ouest à la République autonome du Nakhitchevan, puis à la Turquie. Bakou cherche à obtenir un droit de transit <strong>sans contrôle arménien</strong>, ce que l'Arménie refuse catégoriquement.</p>
+
+      <div class="stat-row">
+        <div class="stat-item">
+          <div class="stat-num">15M</div>
+          <div class="stat-label">tonnes de fret potentielles par an</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">+30%</div>
+          <div class="stat-label">hausse estimée du PIB arménien</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">40 000</div>
+          <div class="stat-label">emplois indirects créés (estimation)</div>
+        </div>
+      </div>
+
+      <h3>B) Une diplomatie façonnée par le pragmatisme : le Caucase, théâtre d'une compétition de puissances</h3>
+
+      <p>Les États-Unis soutiennent officiellement la souveraineté arménienne tout en cultivant des relations militaires étroites avec Bakou. Le 8 août 2025, Trump, Pashinyan et Aliyev se sont rencontrés à la Maison-Blanche pour signer une déclaration tripartite de paix : fin des hostilités, respect de l'intégrité territoriale, ouverture commerciale. L'accord inclut également des droits de développement sur un corridor stratégique — le <em>« Trump Route for International Peace and Prosperity » (TRIPP)</em> — confiés aux États-Unis pour 99 ans.</p>
+
+      <p>L'Union Européenne essaie elle aussi d'imposer son influence dans la région. Elle a inscrit le Caucase dans son agenda « Cross-Regional Connectivity » : l'ouverture des frontières peut réduire les coûts d'importation énergétique de 10 à 15% pour les entreprises européennes. La France, quant à elle, soutient fortement l'intégrité territoriale de l'Arménie — les relations franco-azerbaïdjanaises étant tendues en raison des ingérences de Bakou en Nouvelle-Calédonie.</p>
+
+      <p>La Turquie semble être le grand gagnant de cet accord : un corridor passant par l'Arménie lui permettrait de relier la Turquie à l'Asie centrale et d'accomplir son rêve de réunification du monde turcophone, l'Arménie étant le seul obstacle à ce lien direct.</p>
+
+      <p>La Russie et l'Iran, eux, sont les grands perdants. Moscou perd de l'influence face aux accords arméno-américains. Téhéran observe avec méfiance la création d'un corridor qui le priverait de sa frontière directe avec l'Arménie et de son rôle de transit régional.</p>
+
+      <h2 id="moral">III. Les défis et paradoxes moraux de cet accord</h2>
+
+      <p>L'accord de paix envisagé porte des paradoxes moraux difficiles à ignorer. Comment parler de « réconciliation » alors qu'une population entière a été contrainte à l'exode ? Comment vanter les avantages du commerce alors que la région porte encore les traces d'épuration ethnique, de destructions culturelles et de violations massives des droits humains ?</p>
+
+      <div class="pullquote">
+        <p>La prospérité future peut-elle vraiment compenser les injustices passées ? L'intégration économique ne guérit pas forcément les blessures identitaires profondes — elle peut même les enfouir jusqu'à un point de rupture.</p>
+      </div>
+
+      <p>Depuis la chute de l'Artsakh en 2023 et le déplacement forcé de plus de 100 000 Artsakhciotes, la question des droits, de la mémoire et des responsabilités humanitaires est devenue un point douloureux. L'accord contourne ces éléments au profit d'une normalisation accélérée. Le risque est de créer une paix purement fonctionnelle — où la stabilité dépend de flux économiques plutôt que d'une réconciliation réelle. L'exemple des Balkans le démontre : les blessures identitaires enfouies ressurgissent.</p>
+
+      <p>Les sociétés elles-mêmes ne sont pas prêtes. Un sondage de la fondation Arar en Arménie (mai–juin 2025) montre que <strong>68,5% des Arméniens</strong> ne croient pas qu'une paix durable avec l'Azerbaïdjan soit possible sans résoudre la question de l'Artsakh. La méfiance règne entre les deux peuples alors que les gouvernements concluent des accords historiques. Les otages arméniens détenus à Bakou, le blocus de 2022–2023, la haine anti-arménienne propagée dans les programmes scolaires azerbaïdjanais — tout cela est soigneusement évité dans les négociations.</p>
+
+      <p>Enfin, ce processus de paix n'est pas dicté par les peuples locaux, mais par les intérêts stratégiques de puissances extérieures : affaiblir la Russie pour Washington, sécuriser les routes énergétiques pour Bruxelles, étendre l'axe stratégique pour Ankara. La paix devient un terrain de compétition géopolitique. Une paix orchestrée par des acteurs poursuivant leurs propres intérêts peut-elle être juste ? Non. N'est-elle qu'un équilibre précaire construit au détriment des plus vulnérables ? Oui.</p>
+
+      <div class="conclusion-block">
+        <h2>Conclusion</h2>
+        <p>L'accord de paix entre l'Arménie et l'Azerbaïdjan ouvre de nouvelles perspectives économiques et promet emplois, croissance et transit stratégique. Mais derrière ces opportunités se cachent des tensions historiques et des blessures identitaires — particulièrement du côté arménien — qui rendent cette paix fragile. Les grandes puissances utilisent ce processus pour renforcer leur influence, transformant le Caucase en théâtre de compétition. La réussite de l'accord dépendra autant de la coopération économique que de la capacité à gérer ces mémoires et ressentiments : la prospérité seule ne garantit pas la stabilité, et prend aujourd'hui le dessus sur la dignité humaine.</p>
+      </div>
+
+    </article>
+
+    <!-- SIDEBAR -->
+    <aside class="article-sidebar">
+
+      <div class="toc-block">
+        <h4>Sommaire</h4>
+        <ol>
+          <li><a href="#histoire">Un siècle de tensions dans les marges de l'URSS</a></li>
+          <li><a href="#economie">Enjeux économiques, diplomatiques et géopolitiques</a></li>
+          <li><a href="#moral">Les paradoxes moraux de l'accord</a></li>
+        </ol>
+      </div>
+
+      <div class="share-block">
+        <h4>Partager l'article</h4>
+        <button class="share-btn" onclick="navigator.clipboard.writeText(window.location.href)">📋 Copier le lien</button>
+        <button class="share-btn">𝕏 Twitter / X</button>
+        <button class="share-btn">LinkedIn</button>
+      </div>
+
+      <div class="related-block">
+        <h4>À lire aussi</h4>
+        <a class="related-item" href="#">
+          <div class="related-cat">Économie</div>
+          <div class="related-title">La BCE face au dilemme inflation-croissance</div>
+        </a>
+        <a class="related-item" href="#">
+          <div class="related-cat">Politique</div>
+          <div class="related-title">Le retour du protectionnisme mondial</div>
+        </a>
+        <a class="related-item" href="#">
+          <div class="related-cat">Géopolitique</div>
+          <div class="related-title">Sahel : recomposition des alliances sécuritaires</div>
+        </a>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-bottom">
+        <p>© 2025 Veille Internationale — Blog indépendant</p>
+        <p>Fait avec passion · Aucune publicité</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Reading progress bar
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const scrollTop = doc.scrollTop || document.body.scrollTop;
+      const scrollHeight = doc.scrollHeight - doc.clientHeight;
+      const progress = (scrollTop / scrollHeight) * 100;
+      document.getElementById('progressBar').style.width = progress + '%';
+    });
+  </script>
+
+</body>
+</html>
